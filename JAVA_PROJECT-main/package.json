@@ -1,0 +1,31 @@
+{
+  "name": "fitpulse-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FitPulse Enterprise Online Fitness Tracking Platform",
+  "scripts": {
+    "dev": "npm run dev:all",
+    "dev:all": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "npm --prefix backend/node-express run dev",
+    "dev:java": "mvn -f backend/java-spring/pom.xml spring-boot:run",
+    "build": "npm --prefix backend/node-express run build && npm --prefix frontend run build",
+    "build:frontend": "npm --prefix frontend run build",
+    "build:backend": "npm --prefix backend/node-express run build",
+    "build:java": "mvn -f backend/java-spring/pom.xml package -DskipTests",
+    "db:seed": "npm --prefix backend/node-express run prisma:seed",
+    "db:push": "npm --prefix backend/node-express run prisma:push",
+    "db:generate": "npm --prefix backend/node-express run prisma:generate",
+    "test": "npm --prefix backend/node-express test",
+    "test:java": "mvn -f backend/java-spring/pom.xml test"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.5",
+    "prisma": "^5.22.0"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.22.0",
+    "@types/bcryptjs": "^2.4.6",
+    "bcryptjs": "^3.0.3"
+  }
+}
