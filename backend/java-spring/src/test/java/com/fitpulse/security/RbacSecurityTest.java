@@ -1,8 +1,8 @@
 package com.fitpulse.security;
 
-import com.fitpulse.config.CustomAccessDeniedHandler;
-import com.fitpulse.config.JwtAuthenticationEntryPoint;
 import com.fitpulse.config.SecurityConfig;
+import com.fitpulse.security.CustomAccessDeniedHandler;
+import com.fitpulse.security.JwtAuthenticationEntryPoint;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.mock.web.MockHttpServletRequest;
@@ -66,7 +66,8 @@ public class RbacSecurityTest {
         assertThrows(IllegalStateException.class,
                 () -> new SecurityConfig(filter, entryPoint, deniedHandler, "*"));
         assertThrows(IllegalStateException.class,
-                () -> new SecurityConfig(filter, entryPoint, deniedHandler, "http://localhost:5173,https://*.example.com"));
+                () -> new SecurityConfig(filter, entryPoint, deniedHandler,
+                        "http://localhost:5173,https://*.example.com"));
         assertThrows(IllegalStateException.class,
                 () -> new SecurityConfig(filter, entryPoint, deniedHandler, "   "));
     }
@@ -79,8 +80,7 @@ public class RbacSecurityTest {
                 filter,
                 new JwtAuthenticationEntryPoint(),
                 new CustomAccessDeniedHandler(),
-                "http://localhost:5173, http://localhost:3000"
-        );
+                "http://localhost:5173, http://localhost:3000");
 
         CorsConfigurationSource source = config.corsConfigurationSource();
         MockHttpServletRequest req = new MockHttpServletRequest("GET", "/api/v1/workouts");
