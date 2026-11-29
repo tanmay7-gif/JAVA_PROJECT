@@ -122,7 +122,7 @@ public class ChallengeService implements IChallengeService {
             int increment = 0;
 
             switch (fc.getTargetMetric()) {
-                case CALORIES -> increment = workout.getCaloriesBurned();
+                case CALORIES, CALORIES_BURNED -> increment = workout.getCaloriesBurned();
                 case DURATION -> increment = workout.getDurationMinutes();
                 case WORKOUT_COUNT -> increment = 1;
             }

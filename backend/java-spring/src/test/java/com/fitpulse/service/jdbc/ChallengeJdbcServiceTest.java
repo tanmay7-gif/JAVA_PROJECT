@@ -35,8 +35,9 @@ public class ChallengeJdbcServiceTest {
 
     @BeforeEach
     void setUp() {
-        sampleChallenge = new FitnessChallenge("Cardio Blitz", "Run 100km", TargetMetric.TOTAL_DISTANCE_KM, 100,
-                LocalDateTime.now(), LocalDateTime.now().plusDays(30), null, "RUNNER", 350, ChallengeStatus.ACTIVE);
+        sampleChallenge = new FitnessChallenge("Cardio Blitz", "Run 100km", TargetMetric.DURATION, 100,
+                LocalDateTime.now(), LocalDateTime.now().plusDays(30), null, "RUNNER", 350);
+        sampleChallenge.setStatus(ChallengeStatus.ACTIVE);
         sampleChallenge.setId(5L);
     }
 
@@ -74,7 +75,7 @@ public class ChallengeJdbcServiceTest {
 
         FitnessChallenge newChallenge = new FitnessChallenge();
         newChallenge.setTitle("Summer Sculpt");
-        newChallenge.setTargetMetric(TargetMetric.CALORIES_BURNED);
+        newChallenge.setTargetMetric(TargetMetric.CALORIES);
         newChallenge.setTargetValue(4000);
 
         FitnessChallenge created = challengeJdbcService.createChallenge(newChallenge);
@@ -102,7 +103,8 @@ public class ChallengeJdbcServiceTest {
         when(challengeJdbcDao.findById(5L)).thenReturn(Optional.of(sampleChallenge));
         when(challengeJdbcDao.update(any(FitnessChallenge.class))).thenReturn(true);
 
-        boolean updated = challengeJdbcService.updateChallenge(5L, Map.of("title", "Cardio Blitz Ultra", "rewardXp", 500));
+        boolean updated = challengeJdbcService.updateChallenge(5L,
+                Map.of("title", "Cardio Blitz Ultra", "rewardXp", 500));
 
         assertTrue(updated);
         assertEquals("Cardio Blitz Ultra", sampleChallenge.getTitle());

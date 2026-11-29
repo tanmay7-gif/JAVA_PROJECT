@@ -1,5 +1,7 @@
 package com.fitpulse.config;
 
+import com.fitpulse.security.CustomAccessDeniedHandler;
+import com.fitpulse.security.JwtAuthenticationEntryPoint;
 import com.fitpulse.security.JwtAuthenticationFilter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;

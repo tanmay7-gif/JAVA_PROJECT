@@ -1,6 +1,7 @@
 package com.fitpulse.repository;
 
 import com.fitpulse.model.FitnessChallenge;
+import com.fitpulse.model.enums.ChallengeStatus;
 import com.fitpulse.repository.base.BaseRepository;
 import org.springframework.stereotype.Repository;
 
@@ -16,4 +17,5 @@ public interface FitnessChallengeRepository extends BaseRepository<FitnessChalle
     List<FitnessChallenge> findByEndDateAfterOrderByStartDateAsc(LocalDateTime now);
     List<FitnessChallenge> findAllByOrderByStartDateDesc();
     long countByEndDateAfter(LocalDateTime now);
+    long countByStatus(ChallengeStatus status);
 }

@@ -12,7 +12,8 @@ public enum WorkoutType {
     CYCLING(8.5, "Stationary & Road Cycling"),
     RUNNING(9.8, "Endurance & Sprint Running"),
     SWIMMING(7.0, "Full-Body Aquatic Conditioning"),
-    PILATES(3.5, "Core Stability & Calisthenic Control");
+    PILATES(3.5, "Core Stability & Calisthenic Control"),
+    OTHER(5.0, "General Athletic Conditioning");
 
     private final double baseMet;
     private final String displayName;

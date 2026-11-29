@@ -46,7 +46,7 @@ public class ChallengeJdbcService implements IChallengeJdbcService {
             throw new IllegalArgumentException("Challenge title is required");
         }
         if (challenge.getTargetMetric() == null) {
-            challenge.setTargetMetric(TargetMetric.CALORIES_BURNED);
+            challenge.setTargetMetric(TargetMetric.CALORIES);
         }
         if (challenge.getTargetValue() <= 0) {
             throw new IllegalArgumentException("Target value must be greater than zero");
