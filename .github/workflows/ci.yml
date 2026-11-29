@@ -26,12 +26,10 @@ jobs:
           cache-dependency-path: backend/java-spring/pom.xml
 
       - name: Make Maven Wrapper Executable
-        working-directory: .
-        run: chmod +x backend/java-spring/mvnw || true
+        run: chmod +x mvnw || true
 
-      - name: Run Spring Boot & Servlet Tests
-        working-directory: backend/java-spring
-        run: mvn -B test
+      - name: Build and Run Spring Boot & Servlet Tests
+        run: mvn clean test -B
 
   node-express:
     name: Node.js / Express API
