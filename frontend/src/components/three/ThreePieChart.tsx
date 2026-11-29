@@ -134,6 +134,24 @@ export const ThreePieChart: React.FC<ThreePieChartProps> = ({
     return data.reduce((sum, item) => sum + item.value, 0);
   }, [data]);
 
+  // Compute angles for each slice before any conditional return (Rules of Hooks)
+  const sliceAngles = useMemo(() => {
+    if (!data || data.length === 0 || totalValue === 0) {
+      return [];
+    }
+    let currentAngle = 0;
+    return data.map((item) => {
+      const sliceAngle = (item.value / totalValue) * Math.PI * 2;
+      const angleConfig = {
+        slice: item,
+        thetaStart: currentAngle,
+        thetaLength: sliceAngle,
+      };
+      currentAngle += sliceAngle;
+      return angleConfig;
+    });
+  }, [data, totalValue]);
+
   if (!data || data.length === 0 || totalValue === 0) {
     return (
       <div className={`relative w-full ${heightClass} flex flex-col items-center justify-center border border-dashed border-emerald-200/80 rounded-2xl bg-emerald-50/20 p-6 text-center`}>
@@ -147,21 +165,6 @@ export const ThreePieChart: React.FC<ThreePieChartProps> = ({
       </div>
     );
   }
-
-  // Compute angles for each slice
-  const sliceAngles = useMemo(() => {
-    let currentAngle = 0;
-    return data.map((item) => {
-      const sliceAngle = (item.value / totalValue) * Math.PI * 2;
-      const angleConfig = {
-        slice: item,
-        thetaStart: currentAngle,
-        thetaLength: sliceAngle,
-      };
-      currentAngle += sliceAngle;
-      return angleConfig;
-    });
-  }, [data, totalValue]);
 
   return (
     <div className={`relative w-full ${heightClass} flex flex-col justify-between`}>
