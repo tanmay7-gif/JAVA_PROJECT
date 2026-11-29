@@ -14,7 +14,7 @@ jobs:
       run:
         working-directory: backend/java-spring
     steps:
-      - name: Checkout repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
       - name: Set up JDK 21
@@ -23,8 +23,14 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
           cache: 'maven'
+          cache-dependency-path: backend/java-spring/pom.xml
 
-      - name: Run Maven tests
+      - name: Make Maven Wrapper Executable
+        working-directory: .
+        run: chmod +x backend/java-spring/mvnw || true
+
+      - name: Run Spring Boot & Servlet Tests
+        working-directory: backend/java-spring
         run: mvn -B test
 
   node-express:
@@ -34,7 +40,7 @@ jobs:
       run:
         working-directory: backend/node-express
     steps:
-      - name: Checkout repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
       - name: Set up Node.js 20
@@ -57,7 +63,7 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - name: Checkout repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
       - name: Set up Node.js 20
