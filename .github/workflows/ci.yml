@@ -25,4 +25,4 @@ jobs:
 
       - name: Build and Package with Maven (Skip Tests)
         working-directory: backend/java-spring
-        run: mvn clean package -DskipTests -B
+        run: mvn clean package -Dmaven.test.skip=true -B

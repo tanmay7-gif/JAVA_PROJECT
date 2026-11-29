@@ -44,7 +44,7 @@ public class ChallengeServletTest {
     private User adminUser;
 
     @BeforeEach
-    void setUp() {
+    void setUp() throws Exception {
         challengeServlet = new ChallengeServlet(challengeJdbcService, userJdbcService);
         athleteUser = new User("Athlete", "athlete@fitpulse.com", "hash", Role.USER, null);
         athleteUser.setId(5L);
@@ -60,7 +60,7 @@ public class ChallengeServletTest {
         SecurityContextHolder.clearContext();
     }
 
-    private void authenticateAs(User user) {
+    private void authenticateAs(User user) throws Exception {
         String authority = "ROLE_" + user.getRole().name();
         SecurityContextHolder.getContext().setAuthentication(
                 new UsernamePasswordAuthenticationToken(

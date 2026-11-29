@@ -38,7 +38,7 @@ public class UserServletTest {
     private User regularUser;
 
     @BeforeEach
-    void setUp() {
+    void setUp() throws Exception {
         userServlet = new UserServlet(userJdbcService);
 
         adminUser = new User("System Admin", "admin@fitpulse.com", "hash", Role.ADMIN, null);
@@ -55,7 +55,7 @@ public class UserServletTest {
         SecurityContextHolder.clearContext();
     }
 
-    private void authenticateAs(User user) {
+    private void authenticateAs(User user) throws Exception {
         String authority = "ROLE_" + user.getRole().name();
         SecurityContextHolder.getContext().setAuthentication(
                 new UsernamePasswordAuthenticationToken(
